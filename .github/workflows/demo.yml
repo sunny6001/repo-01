@@ -11,8 +11,11 @@ jobs:
       - name: git clone
         run: git clone https://github.com/sunny6001/repo-01.git
 
-      - name: docker version
-        run: docker --version
+      - name: create docker image
+        run: |
+          cd repo-01
+          docker build -t sunny6001/repo-01:latest .
+          docker images  
       
 
 
