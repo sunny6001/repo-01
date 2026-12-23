@@ -1,12 +1,15 @@
 name: Demo Workflow
-on: workflow_dispatch
+on: 
+  push:
+    branches:
+      - main
 
 jobs:
   addition:
     runs-on: ubuntu-latest
     steps:
       - name: addition of two numbers
-        run: expr 5 + 4
-        
+        run: expr 8 + 12
+
 
   
