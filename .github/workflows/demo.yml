@@ -1,11 +1,12 @@
-name: Demo Workflow 
+name: Demo Workflow
 on: workflow_dispatch
 
 jobs:
-  addition: 
+  addition:
     runs-on: ubuntu-latest
     steps:
       - name: addition of two numbers
-        run: expr 5 + 3
+        run: expr 5 + 4
+        
 
   
