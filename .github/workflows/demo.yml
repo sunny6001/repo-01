@@ -11,8 +11,8 @@ jobs:
       - name: git clone
         run: git clone https://github.com/sunny6001/repo-01.git
 
-      - name: verify repo
-        run: ls -la repo-01
+      - name: docker version
+        run: docker --version
       
 
 
