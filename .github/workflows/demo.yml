@@ -5,11 +5,15 @@ on:
       - main
 
 jobs:
-  addition:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: addition of two numbers
-        run: expr 8 + 12
+      - name: git clone
+        run: git clone https://github.com/sunny6001/repo-01.git
+
+      - name: verify repo
+        run: ls -la repo-01
+      
 
 
   
