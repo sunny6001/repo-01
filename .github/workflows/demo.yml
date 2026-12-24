@@ -16,6 +16,11 @@ jobs:
           cd repo-01
           docker build -t sunny6001/repo-01:latest .
           docker images  
+
+      - name: tag docker image
+        run: |
+          docker tag sunny6001/repo-01:latest 447567360368.dkr.ecr.ap-south-1.amazonaws.com/my-ecr
+          docker images
       
 
 
