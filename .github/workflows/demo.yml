@@ -32,6 +32,6 @@ jobs:
         run: |
           aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 447567360368.dkr.ecr.ap-south-1.amazonaws.com
 
-      - name: push docker image to ECR
+      - name: push docker image to aws ecr
         run: |
           docker push 447567360368.dkr.ecr.ap-south-1.amazonaws.com/my-ecr
