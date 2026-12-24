@@ -21,7 +21,17 @@ jobs:
         run: |
           docker tag sunny6001/repo-01:latest 447567360368.dkr.ecr.ap-south-1.amazonaws.com/my-ecr
           docker images
-      
+      - name: login to AWS ECR
+        uses: aws-actions/amazon-ecr-login@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
 
+      - name: login ecr
+        run: |
+          aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 447567360368.dkr.ecr.ap-south-1.amazonaws.com
 
-  
+      - name: push docker image to ECR
+        run: |
+          docker push 447567360368.dkr.ecr.ap-south-1.amazonaws.com/my-ecr
